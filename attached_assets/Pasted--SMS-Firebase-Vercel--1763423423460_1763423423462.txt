@@ -1,0 +1,61 @@
+📚 ការណែនាំគម្រោងគ្រប់គ្រងសាលា (SMS) - Firebase & Vercel
+
+គោលបំណងនៃឯកសារនេះគឺដើម្បីណែនាំរចនាសម្ព័ន្ធគម្រោង និងការកំណត់រចនាសម្ព័ន្ធបច្ចេកវិទ្យា ដោយប្រើប្រាស់ Firebase ជា Backend និង Vercel សម្រាប់ Hosting។
+
+១. គម្រោងបច្ចេកវិទ្យា (Technology Stack)
+
+ផ្នែក	បច្ចេកវិទ្យា	ការពិពណ៌នា
+Frontend Framework	React (ជាមួយ Vite ឬ Next.js)	សម្រាប់បង្កើត User Interface ដែលមានល្បឿនលឿន និងអាចគ្រប់គ្រងស្ថានភាព (State) បានល្អ។
+Styling/UI	Tailwind CSS	សម្រាប់បង្កើតចំណុចប្រទាក់អ្នកប្រើប្រាស់ (UI) ដែលមានការឆ្លើយតប (Responsive) និងទាន់សម័យ។
+Backend & Auth	Firebase Authentication	សម្រាប់គ្រប់គ្រងការចុះឈ្មោះ (Sign Up) និងការចូល (Login) របស់អ្នកប្រើប្រាស់ (គ្រូ, សិស្ស, អ្នកគ្រប់គ្រង)។
+Database	Firestore (NoSQL)	ជាទិន្នន័យផ្ទុកទិន្នន័យពេលវេលាពិត (Real-time) សម្រាប់ការផ្ទុកព័ត៌មានសិស្ស ថ្នាក់ និងពិន្ទុ។
+Storage	Firebase Storage	សម្រាប់ផ្ទុកឯកសារធំៗដូចជារូបថតសិស្ស ឬឯកសារកម្មវិធីសិក្សា (PDFs)។
+Hosting/Deployment	Vercel	សម្រាប់ដាក់ពង្រាយ (Deploy) កម្មវិធី Frontend របស់អ្នកយ៉ាងងាយស្រួល និងរហ័ស ភ្ជាប់ជាមួយ GitHub។
+២. រចនាសម្ព័ន្ធ Firebase (Backend)
+
+Firestore ប្រើប្រាស់ Collection ជាមូលដ្ឋាន។ នេះគឺជារចនាសម្ព័ន្ធដែលបានណែនាំ៖
+
+A. Collections សំខាន់ៗ
+
+Collection Name (ឈ្មោះ)	គោលបំណង	ឧទាហរណ៍ Fields (វាល)
+users (អ្នកប្រើប្រាស់)	ផ្ទុកទិន្នន័យ Profile របស់អ្នកប្រើប្រាស់ទាំងអស់ និង Role (តួនាទី) ។	userId, email, name_kh, name_en, role (admin, teacher, student)
+students (សិស្ស)	ព័ត៌មានលម្អិតរបស់សិស្ស (អាចដាច់ដោយឡែកពី users ប្រសិនបើសិស្សមិនមានគណនី)។	studentId, name_kh, name_en, dob, class_id, contact_parent
+classes (ថ្នាក់រៀន)	ព័ត៌មានលម្អិតរបស់ថ្នាក់រៀន។	classId, name (ថ្នាក់ទី១២A), level, teacher_id (អ្នកទទួលបន្ទុក)
+subjects (មុខវិជ្ជា)	ព័ត៌មានមុខវិជ្ជានីមួយៗ។	subjectId, name (គណិតវិទ្យា), teacher_id (អ្នកបង្រៀន)
+grades (ពិន្ទុ)	ពិន្ទុរបស់សិស្សម្នាក់ៗតាមមុខវិជ្ជា។	studentId, subjectId, term, score, date_recorded
+attendance (វត្តមាន)	កំណត់ត្រាវត្តមាន/អវត្ដមាន។	classId, date, records (Map/Array of {studentId: 'present/absent'})
+announcements (សេចក្តីប្រកាស)	សម្រាប់ដំណឹងទូទៅ។	title, content, author_id, timestamp
+B. ក្បួនសុវត្ថិភាព (Security Rules)
+
+សំខាន់បំផុត! អ្នកត្រូវកំណត់ Firestore Security Rules ដើម្បីធានាថា៖
+
+មានតែអ្នកប្រើប្រាស់ដែលបានចូល (Authenticated Users) ប៉ុណ្ណោះដែលអាចអាន/សរសេរទិន្នន័យបាន។
+មានតែអ្នកគ្រប់គ្រង (admin) ប៉ុណ្ណោះដែលអាចបង្កើត/កែប្រែថ្នាក់រៀន និងគណនីអ្នកប្រើប្រាស់។
+មានតែគ្រូបង្រៀន (teacher) ប៉ុណ្ណោះដែលអាចបញ្ចូលពិន្ទុ (grades) ឬវត្តមាន (attendance) សម្រាប់មុខវិជ្ជាដែលពួកគេបង្រៀន។
+៣. រចនាសម្ព័ន្ធផ្នែកខាងមុខ (Frontend - React)
+
+កម្មវិធីគួរតែបែងចែកជា Components និង Views ជាក់លាក់ ដើម្បីងាយស្រួលគ្រប់គ្រង។
+
+ផ្នែក	Components សំខាន់ៗ	ការពិពណ៌នា
+Authentication	Login.jsx, Register.jsx	ការគ្រប់គ្រងការចូលដោយប្រើ Firebase Auth។
+Layout	Header.jsx, Sidebar.jsx, Footer.jsx	រចនាសម្ព័ន្ធទូទៅរបស់កម្មវិធី (Navigation based on Role)។
+Views - Admin	AdminDashboard.jsx, UserManagement.jsx, ClassSetup.jsx	ទិដ្ឋភាពសម្រាប់បង្កើតគណនី បង្កើតថ្នាក់ និងមុខវិជ្ជា។
+Views - Teacher	TeacherDashboard.jsx, GradeEntry.jsx, AttendanceTracker.jsx	ទិដ្ឋភាពសម្រាប់គ្រូបង្រៀនបញ្ចូលទិន្នន័យ។
+Views - Student	StudentDashboard.jsx, MyGrades.jsx, ScheduleView.jsx	ទិដ្ឋភាពសម្រាប់សិស្សមើលពិន្ទុ និងកាលវិភាគ។
+Services	firebaseService.js	មុខងារទាំងអស់ដែលទាក់ទងនឹងការហៅទៅ Firebase (CRUD operations) គួរតែដាក់នៅទីនេះ។
+៤. ការដាក់ពង្រាយ (Deployment - Vercel)
+
+Vercel ផ្តល់នូវបទពិសោធន៍ដាក់ពង្រាយដ៏ងាយស្រួល៖
+
+Repository Setup: បង្កើតគម្រោង React/Next.js របស់អ្នក ហើយដាក់កូដទៅកាន់ GitHub/GitLab/Bitbucket។
+Vercel Integration: ចូលទៅគណនី Vercel របស់អ្នក ហើយភ្ជាប់វាទៅកាន់ Git Repository របស់អ្នក។
+Environment Variables: កំណត់ Firebase API Keys ជា Environment Variables នៅក្នុង Vercel Settings (ដូចជា VITE_FIREBASE_API_KEY, VITE_FIREBASE_PROJECT_ID ជាដើម)។
+Automatic Deployment: រាល់ពេលដែលអ្នក Push កូដថ្មីទៅកាន់សាខា (Branch) សំខាន់ (ឧ. main ឬ master) Vercel នឹងបង្កើត (Build) និងដាក់ពង្រាយកម្មវិធីរបស់អ្នកដោយស្វ័យប្រវត្តិ។
+៥. មុខងារសំខាន់ៗ (Core Features)
+
+ដើម្បីចាប់ផ្តើម អ្នកគួរផ្តោតលើមុខងារស្នូលទាំងនេះ៖
+
+Authentication & Authorization: ធានាថាអ្នកប្រើប្រាស់ម្នាក់ៗមានសិទ្ធិចូលទៅកាន់ទិន្នន័យត្រឹមត្រូវតាមតួនាទីរបស់ពួកគេ។
+Student CRUD: (Create, Read, Update, Delete) អាចបង្កើត កែប្រែ និងលុបទិន្នន័យសិស្ស។
+Grade Management: អនុញ្ញាតឲ្យគ្រូបង្រៀនបញ្ចូលពិន្ទុ និងឲ្យសិស្សមើលឃើញពិន្ទុរបស់ពួកគេផ្ទាល់។
+Responsive Design: ត្រូវប្រាកដថា UI ដំណើរការបានល្អទាំងនៅលើទូរស័ព្ទដៃ និងកុំព្យូទ័រ (ប្រើ Tailwind CSS សម្រាប់ភាពងាយស្រួល)។
