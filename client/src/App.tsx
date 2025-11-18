@@ -18,6 +18,7 @@ import AdminAnnouncements from "@/pages/admin-announcements";
 import TeacherDashboard from "@/pages/teacher-dashboard";
 import TeacherGrades from "@/pages/teacher-grades";
 import TeacherAttendance from "@/pages/teacher-attendance";
+import TeacherClasses from "@/pages/teacher-classes";
 import StudentDashboard from "@/pages/student-dashboard";
 import StudentGrades from "@/pages/student-grades";
 import StudentAttendance from "@/pages/student-attendance";
@@ -87,7 +88,7 @@ function Router() {
         {() => <ProtectedRoute component={TeacherAttendance} allowedRoles={["teacher"]} />}
       </Route>
       <Route path="/teacher/classes">
-        {() => <ProtectedRoute component={TeacherDashboard} allowedRoles={["teacher"]} />}
+        {() => <ProtectedRoute component={TeacherClasses} allowedRoles={["teacher"]} />}
       </Route>
       <Route path="/teacher/announcements">
         {() => <ProtectedRoute component={Announcements} allowedRoles={["teacher"]} />}

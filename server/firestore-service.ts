@@ -20,10 +20,12 @@ import type {
 
 // Initialize Firebase Admin (only once)
 if (getApps().length === 0) {
-  // In development, we'll use the web SDK credentials
-  // For production, you'd use a service account
+  // Use environment variables that are available on the server
+  // Note: These should be the same as VITE_ prefixed ones, just without the prefix
+  const projectId = process.env.VITE_FIREBASE_PROJECT_ID;
+  
   initializeApp({
-    projectId: process.env.VITE_FIREBASE_PROJECT_ID,
+    projectId: projectId,
   });
 }
 

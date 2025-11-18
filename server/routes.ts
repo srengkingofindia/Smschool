@@ -45,6 +45,17 @@ export async function registerRoutes(app: Express): Promise<Server> {
     }
   });
 
+  // Special endpoint for creating users from authentication
+  app.post("/api/users/create-from-auth", async (req, res) => {
+    try {
+      const { uid, ...data } = req.body;
+      const user = await firestoreService.createUser(uid, data);
+      res.json(user);
+    } catch (error: any) {
+      res.status(400).json({ error: error.message });
+    }
+  });
+
   app.delete("/api/users/:uid", async (req, res) => {
     try {
       await firestoreService.deleteUser(req.params.uid);
